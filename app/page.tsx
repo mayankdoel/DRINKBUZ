@@ -22,6 +22,7 @@ export default function HomePage() {
   const unlockedBadges = badges.filter((b) => !b.locked).slice(0, 4);
   const [filter, setFilter] = useState("All");
   const [dbDrinks, setDbDrinks] = useState<any[]>([]);
+  const [stats, setStats] = useState({ totalDrinks: 0, totalSessions: 0, totalVenues: 0 });
 
   useEffect(() => {
     fetch("/api/drinks")
@@ -30,6 +31,15 @@ export default function HomePage() {
         if (Array.isArray(data)) setDbDrinks(data);
       })
       .catch(err => console.error("Failed to fetch drinks", err));
+
+    fetch("/api/users/stats")
+      .then(res => res.json())
+      .then(data => {
+        if (data && typeof data.totalDrinks === 'number') {
+          setStats(data);
+        }
+      })
+      .catch(e => console.error(e));
   }, []);
 
   const userName = session?.user?.name || "User";
@@ -138,15 +148,15 @@ export default function HomePage() {
               </div>
               <div className={styles.profileStats}>
                 <div>
-                  <strong>{currentUser.totalDrinks}</strong>
+                  <strong>{stats.totalDrinks}</strong>
                   <span>Drinks</span>
                 </div>
                 <div>
-                  <strong>{currentUser.totalSessions}</strong>
+                  <strong>{stats.totalSessions}</strong>
                   <span>Sessions</span>
                 </div>
                 <div>
-                  <strong>{currentUser.totalVenues}</strong>
+                  <strong>{stats.totalVenues}</strong>
                   <span>Venues</span>
                 </div>
               </div>
