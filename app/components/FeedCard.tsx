@@ -1,0 +1,136 @@
+"use client";
+
+import { useState } from "react";
+import { Heart, MessageCircle, Share2, Award, Flame, Trophy } from "lucide-react";
+import type { FeedItem } from "../lib/types";
+import styles from "./FeedCard.module.css";
+
+const categoryEmoji: Record<string, string> = {
+  beer: "🍺",
+  wine: "🍷",
+  cocktail: "🍸",
+  spirits: "🥃",
+  shot: "🥂",
+  "non-alcoholic": "🧃",
+  custom: "✨",
+};
+
+export default function FeedCard({ item }: { item: FeedItem }) {
+  const [liked, setLiked] = useState(item.liked);
+  const [likeCount, setLikeCount] = useState(item.likes);
+
+  const handleLike = () => {
+    setLiked(!liked);
+    setLikeCount((c) => (liked ? c - 1 : c + 1));
+  };
+
+  const renderContent = () => {
+    switch (item.type) {
+      case "drink_log":
+        return (
+          <>
+            <p className={styles.action}>
+              checked in at <strong>{item.venue}</strong>
+            </p>
+            <div className={styles.drinkRow}>
+              <span className={styles.drinkEmoji}>
+                {categoryEmoji[item.drinkCategory || "custom"]}
+              </span>
+              <h4 className={styles.drinkName}>{item.drink}</h4>
+            </div>
+            {item.rating && (
+              <div className={styles.rating}>
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <span
+                    key={i}
+                    className={i < item.rating! ? styles.starFilled : styles.star}
+                  >
+                    ★
+                  </span>
+                ))}
+              </div>
+            )}
+          </>
+        );
+      case "badge_unlock":
+        return (
+          <div className={styles.badgeUnlock}>
+            <Award size={20} className={styles.badgeIcon} />
+            <div>
+              <p className={styles.action}>unlocked a new badge!</p>
+              <h4 className={styles.badgeName}>{item.badge}</h4>
+            </div>
+          </div>
+        );
+      case "session_complete":
+        return (
+          <>
+            <p className={styles.action}>
+              completed a session at <strong>{item.venue}</strong>
+            </p>
+            <div className={styles.sessionTag}>
+              <Trophy size={16} />
+              Session Complete
+            </div>
+          </>
+        );
+      case "streak":
+        return (
+          <div className={styles.streakBanner}>
+            <Flame size={24} className={styles.flameIcon} />
+            <div>
+              <p className={styles.action}>is on fire!</p>
+              <h4 className={styles.streakText}>Streak continues 🔥</h4>
+            </div>
+          </div>
+        );
+      default:
+        return null;
+    }
+  };
+
+  return (
+    <article className={styles.card}>
+      <div className={styles.header}>
+        <div className={styles.avatar}>
+          {item.name[0]}
+        </div>
+        <div className={styles.userInfo}>
+          <div className={styles.nameRow}>
+            <strong>{item.name}</strong>
+            <span className={styles.time}>{item.timestamp}</span>
+          </div>
+          <span className={styles.username}>@{item.username}</span>
+        </div>
+      </div>
+
+      <div className={styles.body}>{renderContent()}</div>
+
+      <div className={styles.tags}>
+        {item.xp && (
+          <span className={`${styles.tag} ${styles.tagXp}`}>+{item.xp} XP</span>
+        )}
+        {item.mood && (
+          <span className={`${styles.tag} ${styles.tagMood}`}>{item.mood}</span>
+        )}
+      </div>
+
+      <div className={styles.actions}>
+        <button
+          className={`${styles.actionBtn} ${liked ? styles.liked : ""}`}
+          onClick={handleLike}
+        >
+          <Heart size={18} fill={liked ? "currentColor" : "none"} />
+          <span>{likeCount}</span>
+        </button>
+        <button className={styles.actionBtn}>
+          <MessageCircle size={18} />
+          <span>{item.comments}</span>
+        </button>
+        <button className={styles.actionBtn}>
+          <Share2 size={18} />
+        </button>
+      </div>
+    </article>
+  );
+}
