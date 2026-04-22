@@ -10,6 +10,30 @@ export default function FAB() {
   const [open, setOpen] = useState(false);
   const router = useRouter();
 
+  const handleQuickLog = async (category: string) => {
+    setOpen(false);
+    try {
+      const res = await fetch("/api/drinks", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: `Quick ${category}`,
+          category: category.toLowerCase(),
+          abv: 5.0,
+          volume: 330,
+          rating: 0
+        })
+      });
+      if (res.ok) {
+        router.refresh();
+      } else {
+        console.error("Failed to quick log");
+      }
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
   return (
     <div className={styles.fabContainer}>
       {open && (
@@ -24,10 +48,7 @@ export default function FAB() {
               <button
                 key={opt.category}
                 className={styles.quickItem}
-                onClick={() => {
-                  setOpen(false);
-                  router.push("/log");
-                }}
+                onClick={() => handleQuickLog(opt.category)}
               >
                 <span className={styles.quickIcon}>{opt.icon}</span>
                 <span className={styles.quickLabel}>{opt.category}</span>
