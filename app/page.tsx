@@ -1,295 +1,196 @@
-const tabs = ["Feed", "Sessions", "Leaderboard", "Safety"];
+"use client";
 
-const feed = [
-  {
-    name: "Priya",
-    handle: "@cocktailcomet",
-    venue: "Neon Atlas Rooftop",
-    drink: "Smoked Citrus Highball",
-    stat: "+28 XP",
-    mood: "Electric",
-    time: "12m ago"
-  },
-  {
-    name: "Rahul",
-    handle: "@taptracker",
-    venue: "Hop District",
-    drink: "Belgian Tripel Flight",
-    stat: "Beer Explorer",
-    mood: "Competitive",
-    time: "36m ago"
-  },
-  {
-    name: "Ananya",
-    handle: "@notesandnights",
-    venue: "Juniper Table",
-    drink: "Botanical Negroni",
-    stat: "4.8 rating",
-    mood: "Curious",
-    time: "1h ago"
-  }
-];
+import TopNav from "./components/TopNav";
+import BottomNav from "./components/BottomNav";
+import FAB from "./components/FAB";
+import LiveSession from "./components/LiveSession";
+import FeedCard from "./components/FeedCard";
+import { feedItems, currentUser, badges } from "./lib/data";
+import {
+  TrendingUp,
+  Flame,
+  Zap,
+  ChevronRight,
+  Star,
+} from "lucide-react";
+import styles from "./page.module.css";
 
-const badges = [
-  "First Sip",
-  "Night Owl",
-  "City Taster",
-  "Budget Keeper"
-];
+export default function HomePage() {
+  const unlockedBadges = badges.filter((b) => !b.locked).slice(0, 4);
 
-const leaderboard = [
-  { name: "Rahul", xp: "12,480", streak: "14 weeks" },
-  { name: "Priya", xp: "11,920", streak: "9 weeks" },
-  { name: "Arjun", xp: "10,105", streak: "6 weeks" }
-];
-
-const analytics = [
-  { label: "Sessions this month", value: "18" },
-  { label: "Spend tracked", value: "₹12,840" },
-  { label: "New drinks tried", value: "27" },
-  { label: "Avg. session length", value: "2h 10m" }
-];
-
-const safety = [
-  "BAC estimator updates live as drinks are logged.",
-  "Hydration and pace alerts appear after threshold drinks.",
-  "Safe ride shortcut opens Ola or Uber late at night.",
-  "Personal drink limits trigger warnings before overage."
-];
-
-export default function Home() {
   return (
-    <main className="page-shell">
-      <section className="hero">
-        <div className="hero-copy">
-          <p className="eyebrow">DRINKBUZZ</p>
-          <h1>The dark-theme social drinking app built for tracking, flexing, and safer nights out.</h1>
-          <p className="hero-text">
-            This prototype translates your PRD into a polished web/PWA foundation with feed-driven energy,
-            gamified progress, analytics, and responsibility features designed right into the core flow.
-          </p>
-          <div className="hero-actions">
-            <a href="#dashboard" className="primary-link">
-              Explore the app
-            </a>
-            <a href="#safety" className="secondary-link">
-              View safety systems
-            </a>
-          </div>
-          <div className="hero-stats">
-            <div>
-              <span>500K</span>
-              <p>12-month MAU target</p>
-            </div>
-            <div>
-              <span>50+</span>
-              <p>unlockable badges</p>
-            </div>
-            <div>
-              <span>₹199</span>
-              <p>monthly Pro plan</p>
-            </div>
-          </div>
-        </div>
+    <div className="app-shell">
+      <TopNav />
 
-        <div className="phone-frame">
-          <div className="phone-top">
-            <span>9:41</span>
-            <span>Live Session</span>
-          </div>
-          <div className="phone-card">
-            <div className="phone-header">
+      <main className={styles.main}>
+        <div className={styles.layout}>
+          {/* Primary column — feed */}
+          <div className={styles.feedCol}>
+            {/* Live session */}
+            <LiveSession
+              title="Friday Frenzy"
+              venue="Hop Haus"
+              drinks={6}
+              spend={3240}
+              duration="4h 15m"
+              xp={120}
+              bac={0.04}
+            />
+
+            {/* Feed header */}
+            <div className={styles.feedHeader}>
               <div>
-                <p className="panel-label">Tonight&apos;s Squad</p>
-                <h2>Friday Frenzy</h2>
+                <span className="label">Activity Feed</span>
+                <h2 className={styles.feedTitle}>What your squad is drinking</h2>
               </div>
-              <span className="badge-pill">+120 XP</span>
-            </div>
-            <div className="session-grid">
-              <article>
-                <span>Drinks</span>
-                <strong>06</strong>
-              </article>
-              <article>
-                <span>Spend</span>
-                <strong>₹3,240</strong>
-              </article>
-              <article>
-                <span>Venue</span>
-                <strong>Hop Haus</strong>
-              </article>
-              <article>
-                <span>BAC</span>
-                <strong>0.04%</strong>
-              </article>
-            </div>
-            <div className="timeline-card">
-              <p className="panel-label">Quick Log</p>
-              <div className="quick-types">
-                <span>Beer</span>
-                <span>Cocktail</span>
-                <span>Shot</span>
-                <span>Custom</span>
+              <div className={styles.feedFilters}>
+                <button className={`${styles.filterBtn} ${styles.filterActive}`}>
+                  All
+                </button>
+                <button className={styles.filterBtn}>Following</button>
+                <button className={styles.filterBtn}>Nearby</button>
               </div>
-              <button type="button">Log another round</button>
+            </div>
+
+            {/* Feed items */}
+            <div className={styles.feedList}>
+              {feedItems.map((item, i) => (
+                <div key={item.id} style={{ animationDelay: `${i * 80}ms` }}>
+                  <FeedCard item={item} />
+                </div>
+              ))}
             </div>
           </div>
-        </div>
-      </section>
 
-      <section id="dashboard" className="dashboard">
-        <div className="section-heading">
-          <p className="eyebrow">Product Surface</p>
-          <h2>Built around the MVP flows in your PRD</h2>
-        </div>
-
-        <div className="tab-row">
-          {tabs.map((tab) => (
-            <span key={tab} className={tab === "Feed" ? "tab active" : "tab"}>
-              {tab}
-            </span>
-          ))}
-        </div>
-
-        <div className="content-grid">
-          <article className="panel panel-feed">
-            <div className="panel-header">
-              <div>
-                <p className="panel-label">Live Friend Feed</p>
-                <h3>What your squad is drinking now</h3>
+          {/* Sidebar — right column */}
+          <aside className={styles.sidebar}>
+            {/* Profile card */}
+            <div className={styles.profileCard}>
+              <div className={styles.profileTop}>
+                <div className={styles.profileAvatar}>
+                  {currentUser.name[0]}
+                </div>
+                <div>
+                  <h3 className={styles.profileName}>{currentUser.name}</h3>
+                  <p className={styles.profileHandle}>@{currentUser.username}</p>
+                </div>
               </div>
-              <span className="badge-pill subtle">Realtime</span>
+              <div className={styles.profileStats}>
+                <div>
+                  <strong>{currentUser.totalDrinks}</strong>
+                  <span>Drinks</span>
+                </div>
+                <div>
+                  <strong>{currentUser.totalSessions}</strong>
+                  <span>Sessions</span>
+                </div>
+                <div>
+                  <strong>{currentUser.totalVenues}</strong>
+                  <span>Venues</span>
+                </div>
+              </div>
+              <div className={styles.xpBar}>
+                <div className={styles.xpBarHeader}>
+                  <span className={styles.xpLevel}>
+                    <Zap size={14} /> Level {currentUser.level}
+                  </span>
+                  <span className={styles.xpText}>
+                    {currentUser.xp} / {currentUser.xp + currentUser.xpToNext} XP
+                  </span>
+                </div>
+                <div className={styles.xpTrack}>
+                  <div
+                    className={styles.xpFill}
+                    style={{
+                      width: `${(currentUser.xp / (currentUser.xp + currentUser.xpToNext)) * 100}%`,
+                    }}
+                  />
+                </div>
+                <p className={styles.xpTitle}>{currentUser.title}</p>
+              </div>
             </div>
-            <div className="feed-list">
-              {feed.map((item) => (
-                <div key={item.handle} className="feed-item">
-                  <div className="avatar">{item.name[0]}</div>
-                  <div className="feed-copy">
-                    <div className="feed-topline">
-                      <strong>{item.name}</strong>
-                      <span>{item.time}</span>
-                    </div>
-                    <p>
-                      {item.handle} checked in at {item.venue}
-                    </p>
-                    <h4>{item.drink}</h4>
-                    <div className="feed-meta">
-                      <span>{item.stat}</span>
-                      <span>{item.mood}</span>
-                    </div>
+
+            {/* Streak card */}
+            <div className={styles.streakCard}>
+              <div className={styles.streakTop}>
+                <Flame size={20} className={styles.flameIcon} />
+                <div>
+                  <h4 className={styles.streakCount}>
+                    {currentUser.currentStreak} weeks
+                  </h4>
+                  <p className={styles.streakLabel}>Current Streak</p>
+                </div>
+              </div>
+              <div className={styles.streakDots}>
+                {Array.from({ length: 12 }).map((_, i) => (
+                  <span
+                    key={i}
+                    className={`${styles.streakDot} ${i < currentUser.currentStreak ? styles.streakDotActive : ""}`}
+                  />
+                ))}
+              </div>
+              <p className={styles.streakBest}>
+                Best: {currentUser.longestStreak} weeks
+              </p>
+            </div>
+
+            {/* Quick badges */}
+            <div className={styles.badgesCard}>
+              <div className={styles.badgesHeader}>
+                <h4>Recent Badges</h4>
+                <button className={styles.seeAll}>
+                  See all <ChevronRight size={14} />
+                </button>
+              </div>
+              <div className={styles.badgeGrid}>
+                {unlockedBadges.map((badge) => (
+                  <div key={badge.id} className={styles.badgeItem}>
+                    <span className={styles.badgeEmoji}>{badge.icon}</span>
+                    <span className={styles.badgeLabel}>{badge.name}</span>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </article>
 
-          <article className="panel">
-            <div className="panel-header">
-              <div>
-                <p className="panel-label">Personal Dashboard</p>
-                <h3>Insights, spend, and streaks</h3>
+            {/* Trending */}
+            <div className={styles.trendingCard}>
+              <div className={styles.trendingHeader}>
+                <TrendingUp size={16} className={styles.trendIcon} />
+                <h4>Trending Drinks</h4>
               </div>
-            </div>
-            <div className="metric-grid">
-              {analytics.map((item) => (
-                <div key={item.label} className="metric-card">
-                  <span>{item.label}</span>
-                  <strong>{item.value}</strong>
-                </div>
-              ))}
-            </div>
-            <div className="chart-card">
-              <div className="bar bar-a" />
-              <div className="bar bar-b" />
-              <div className="bar bar-c" />
-              <div className="bar bar-d" />
-              <div className="bar bar-e" />
-            </div>
-          </article>
-
-          <article className="panel">
-            <div className="panel-header">
-              <div>
-                <p className="panel-label">Gamification</p>
-                <h3>Badges and progression</h3>
-              </div>
-              <span className="badge-pill">Level 18</span>
-            </div>
-            <div className="badge-grid">
-              {badges.map((badge) => (
-                <div key={badge} className="badge-card">
-                  <span className="badge-glow" />
-                  <strong>{badge}</strong>
-                </div>
-              ))}
-            </div>
-            <div className="progress-card">
-              <div>
-                <span>Next unlock</span>
-                <strong>Globe Trotter</strong>
-              </div>
-              <p>320 XP to go</p>
-            </div>
-          </article>
-
-          <article className="panel">
-            <div className="panel-header">
-              <div>
-                <p className="panel-label">Squad Rankings</p>
-                <h3>Weekly leaderboard</h3>
-              </div>
-            </div>
-            <div className="leaderboard-list">
-              {leaderboard.map((item, index) => (
-                <div key={item.name} className="leaderboard-item">
-                  <span className="leader-rank">0{index + 1}</span>
+              <ul className={styles.trendingList}>
+                <li>
+                  <span className={styles.trendRank}>01</span>
                   <div>
-                    <strong>{item.name}</strong>
-                    <p>{item.streak}</p>
+                    <strong>Smoked Old Fashioned</strong>
+                    <p>↑ 34% this week</p>
                   </div>
-                  <strong>{item.xp} XP</strong>
-                </div>
-              ))}
+                  <Star size={14} className={styles.trendStar} />
+                </li>
+                <li>
+                  <span className={styles.trendRank}>02</span>
+                  <div>
+                    <strong>Belgian Tripel</strong>
+                    <p>↑ 28% this week</p>
+                  </div>
+                  <Star size={14} className={styles.trendStar} />
+                </li>
+                <li>
+                  <span className={styles.trendRank}>03</span>
+                  <div>
+                    <strong>Botanical Gin</strong>
+                    <p>↑ 22% this week</p>
+                  </div>
+                  <Star size={14} className={styles.trendStar} />
+                </li>
+              </ul>
             </div>
-          </article>
+          </aside>
         </div>
-      </section>
+      </main>
 
-      <section id="safety" className="safety-strip">
-        <div className="section-heading">
-          <p className="eyebrow">Required Safety</p>
-          <h2>Responsibility is designed into the product, not added as an afterthought.</h2>
-        </div>
-        <div className="safety-grid">
-          {safety.map((item) => (
-            <article key={item} className="safety-card">
-              <span className="safety-icon">+</span>
-              <p>{item}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="roadmap">
-        <div className="roadmap-card">
-          <p className="eyebrow">Launch Arc</p>
-          <h2>MVP-first build with room for Pro and Phase 2 expansion</h2>
-          <div className="roadmap-points">
-            <div>
-              <strong>Phase 1</strong>
-              <p>Drink logging, sessions, social feed, badges, leaderboard, safety stack</p>
-            </div>
-            <div>
-              <strong>Phase 2</strong>
-              <p>Venue discovery, bill splitting, group challenges, AI recommendations</p>
-            </div>
-            <div>
-              <strong>Monetisation</strong>
-              <p>DRINKBUZZ Pro themes, deeper analytics, unlimited history, premium challenges</p>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
+      <FAB />
+      <BottomNav />
+    </div>
   );
 }
