@@ -1,0 +1,140 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import TopNav from "../components/TopNav";
+import { 
+  Beer, 
+  Wine, 
+  Martini, 
+  MapPin, 
+  Users, 
+  Image as ImageIcon,
+  Check,
+  ChevronLeft,
+  Star
+} from "lucide-react";
+import styles from "./page.module.css";
+
+const CATEGORIES = [
+  { id: "beer", name: "Beer", icon: Beer },
+  { id: "wine", name: "Wine", icon: Wine },
+  { id: "cocktail", name: "Cocktail", icon: Martini },
+  { id: "spirit", name: "Spirit", icon: Beer },
+];
+
+export default function LogDrinkPage() {
+  const router = useRouter();
+  const [category, setCategory] = useState("beer");
+  const [name, setName] = useState("");
+  const [rating, setRating] = useState(0);
+
+  const handleLog = (e: React.FormEvent) => {
+    e.preventDefault();
+    router.push("/");
+  };
+
+  return (
+    <div className="app-shell">
+      <TopNav />
+      <main className={styles.main}>
+        <div className={styles.header}>
+          <button className={styles.backBtn} onClick={() => router.back()}>
+            <ChevronLeft size={24} />
+          </button>
+          <h1 className={styles.title}>Log a Drink</h1>
+          <div style={{ width: 24 }} /> {/* Spacer */}
+        </div>
+
+        <form className={styles.form} onSubmit={handleLog}>
+          {/* Category */}
+          <div className={styles.section}>
+            <label className={styles.label}>Category</label>
+            <div className={styles.categoryGrid}>
+              {CATEGORIES.map(cat => (
+                <button
+                  key={cat.id}
+                  type="button"
+                  className={`${styles.catCard} ${category === cat.id ? styles.catActive : ""}`}
+                  onClick={() => setCategory(cat.id)}
+                >
+                  <cat.icon size={24} className={styles.catIcon} />
+                  <span>{cat.name}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Drink Details */}
+          <div className={styles.section}>
+            <label className={styles.label}>What are you drinking?</label>
+            <input 
+              type="text" 
+              placeholder="e.g. Guinness, Margarita..." 
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              className={styles.input}
+              required
+            />
+          </div>
+
+          <div className={styles.rowGrid}>
+            <div className={styles.section}>
+              <label className={styles.label}>ABV (%)</label>
+              <input type="number" step="0.1" placeholder="5.0" className={styles.input} />
+            </div>
+            <div className={styles.section}>
+              <label className={styles.label}>Volume (ml)</label>
+              <input type="number" placeholder="500" className={styles.input} />
+            </div>
+          </div>
+
+          {/* Rating */}
+          <div className={styles.section}>
+            <label className={styles.label}>Rating</label>
+            <div className={styles.ratingStars}>
+              {[1, 2, 3, 4, 5].map((star) => (
+                <button 
+                  key={star} 
+                  type="button"
+                  className={styles.starBtn}
+                  onClick={() => setRating(star)}
+                >
+                  <Star 
+                    size={32} 
+                    fill={star <= rating ? "var(--amber)" : "transparent"} 
+                    color={star <= rating ? "var(--amber)" : "var(--border-hover)"} 
+                  />
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Tags */}
+          <div className={styles.section}>
+            <label className={styles.label}>Tag Details</label>
+            <div className={styles.tagList}>
+              <button type="button" className={styles.tagBtn}>
+                <MapPin size={18} /> Add Venue
+              </button>
+              <button type="button" className={styles.tagBtn}>
+                <Users size={18} /> Tag Friends
+              </button>
+              <button type="button" className={styles.tagBtn}>
+                <ImageIcon size={18} /> Add Photo
+              </button>
+            </div>
+          </div>
+
+          {/* Submit */}
+          <div className={styles.submitSection}>
+            <button type="submit" className={styles.submitBtn}>
+              <Check size={20} />
+              Log It!
+            </button>
+          </div>
+        </form>
+      </main>
+    </div>
+  );
+}

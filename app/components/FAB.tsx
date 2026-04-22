@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Plus, X } from "lucide-react";
 import { drinkOptions } from "../lib/data";
 import styles from "./FAB.module.css";
 
 export default function FAB() {
   const [open, setOpen] = useState(false);
+  const router = useRouter();
 
   return (
     <div className={styles.fabContainer}>
@@ -22,7 +24,10 @@ export default function FAB() {
               <button
                 key={opt.category}
                 className={styles.quickItem}
-                onClick={() => setOpen(false)}
+                onClick={() => {
+                  setOpen(false);
+                  router.push("/log");
+                }}
               >
                 <span className={styles.quickIcon}>{opt.icon}</span>
                 <span className={styles.quickLabel}>{opt.category}</span>
