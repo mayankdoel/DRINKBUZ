@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
 import TopNav from "./components/TopNav";
 import BottomNav from "./components/BottomNav";
@@ -21,11 +21,35 @@ export default function HomePage() {
   const { data: session } = useSession();
   const unlockedBadges = badges.filter((b) => !b.locked).slice(0, 4);
   const [filter, setFilter] = useState("All");
+  const [dbDrinks, setDbDrinks] = useState<any[]>([]);
+
+  useEffect(() => {
+    fetch("/api/drinks")
+      .then(res => res.json())
+      .then(data => {
+        if (Array.isArray(data)) setDbDrinks(data);
+      })
+      .catch(err => console.error("Failed to fetch drinks", err));
+  }, []);
 
   const userName = session?.user?.name || "User";
   const userInitial = userName.charAt(0).toUpperCase();
 
-  const displayedFeed = feedItems.filter(item => {
+  const combinedFeed = [
+    ...dbDrinks.map(d => ({
+      id: d._id,
+      user: d.user.name,
+      username: d.user.username,
+      drink: d.name,
+      category: d.category,
+      time: "Just now",
+      likes: d.likes,
+      liked: false,
+    })),
+    ...feedItems
+  ];
+
+  const displayedFeed = combinedFeed.filter(item => {
     if (filter === "All") return true;
     if (filter === "Following") return item.liked; // mock following by checking if liked
     if (filter === "Nearby") return item.venue !== undefined; // mock nearby
