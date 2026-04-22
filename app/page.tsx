@@ -38,13 +38,19 @@ export default function HomePage() {
   const combinedFeed = [
     ...dbDrinks.map(d => ({
       id: d._id,
-      user: d.user.name,
+      type: "drink_log",
+      name: d.user.name,
       username: d.user.username,
       drink: d.name,
-      category: d.category,
-      time: "Just now",
+      drinkCategory: d.category,
+      venue: d.venue || "Some venue",
+      squad: d.squad || null,
+      imageUrl: d.imageUrl || null,
+      timestamp: "Just now",
       likes: d.likes,
+      comments: 0,
       liked: false,
+      rating: d.rating || 0
     })),
     ...feedItems
   ];

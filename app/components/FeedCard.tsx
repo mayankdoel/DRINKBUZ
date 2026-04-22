@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Heart, MessageCircle, Share2, Award, Flame, Trophy } from "lucide-react";
+import { Heart, MessageCircle, Share2, Award, Flame, Trophy, Users, Image as ImageIcon } from "lucide-react";
 import type { FeedItem } from "../lib/types";
 import styles from "./FeedCard.module.css";
 
@@ -31,7 +31,13 @@ export default function FeedCard({ item }: { item: FeedItem }) {
           <>
             <p className={styles.action}>
               checked in at <strong>{item.venue}</strong>
+              {item.squad && <span> with <Users size={12} style={{display:'inline'}}/> <strong>{item.squad}</strong></span>}
             </p>
+            {item.imageUrl && (
+              <div style={{ margin: "12px 0", borderRadius: "12px", overflow: "hidden" }}>
+                <img src={item.imageUrl} alt="drink" style={{ width: "100%", height: "auto", display: "block" }} />
+              </div>
+            )}
             <div className={styles.drinkRow}>
               <span className={styles.drinkEmoji}>
                 {categoryEmoji[item.drinkCategory || "custom"]}
