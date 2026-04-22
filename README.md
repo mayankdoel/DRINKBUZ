@@ -1,21 +1,15 @@
-# DRINKBUZZ
+# DrinkBuzz PWA
+A production-ready social networking platform for logging drinks, tracking friends, sharing venues, and climbing the leaderboard.
 
-Dark-theme web/PWA prototype for the DRINKBUZZ product requirements document.
+## Features
+- **NextAuth** Credentials and Google OAuth.
+- **MongoDB** integration with Mongoose.
+- Real-time logging with image, venue, and squad tagging.
+- Dynamic statistics and leaderboard generation.
+- Complete responsive design with CSS Modules.
 
-## What is included
-
-- `Next.js` app shell using the App Router
-- Dark-themed hero and dashboard experience
-- PRD-mapped sections for feed, quick logging, badges, leaderboards, analytics, and safety features
-- Responsive layout for desktop and mobile
-
-## Run locally
-
-```bash
-npm install
-npm run dev
-```
-
-## Notes
-
-This repo is intentionally set up as a frontend foundation so the product direction from the PRD is visible immediately. The next logical step would be breaking the single-page prototype into authenticated product routes and wiring data models for sessions, users, badges, and safety alerts.
+## Setup
+1. Clone repo.
+2. `npm install`
+3. Add `.env.local`
+4. `npm run dev`
