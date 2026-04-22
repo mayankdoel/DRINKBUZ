@@ -89,21 +89,21 @@ export default function ProfilePage() {
           <div className={styles.stripItem}>
             <Wine size={18} className={styles.stripIcon} />
             <div>
-              <strong>{currentUser.totalDrinks}</strong>
+              <strong>{stats.totalDrinks}</strong>
               <span>Total Drinks</span>
             </div>
           </div>
           <div className={styles.stripItem}>
             <Calendar size={18} className={styles.stripIcon} />
             <div>
-              <strong>{currentUser.totalSessions}</strong>
+              <strong>{stats.totalSessions}</strong>
               <span>Sessions</span>
             </div>
           </div>
           <div className={styles.stripItem}>
             <MapPin size={18} className={styles.stripIcon} />
             <div>
-              <strong>{currentUser.totalVenues}</strong>
+              <strong>{stats.totalVenues}</strong>
               <span>Venues</span>
             </div>
           </div>
