@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
 import TopNav from "../components/TopNav";
 import BottomNav from "../components/BottomNav";
@@ -26,6 +26,18 @@ import styles from "./page.module.css";
 export default function ProfilePage() {
   const { data: session } = useSession();
   const [activeTab, setActiveTab] = useState<"stats" | "history">("stats");
+  const [stats, setStats] = useState({ totalDrinks: 0, totalSessions: 0, totalVenues: 0 });
+
+  useEffect(() => {
+    fetch("/api/users/stats")
+      .then(res => res.json())
+      .then(data => {
+        if (data && typeof data.totalDrinks === 'number') {
+          setStats(data);
+        }
+      })
+      .catch(e => console.error(e));
+  }, []);
 
   const userName = session?.user?.name || "User";
   const userInitial = userName.charAt(0).toUpperCase();
