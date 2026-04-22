@@ -19,9 +19,22 @@ export default function FeedCard({ item }: { item: FeedItem }) {
   const [liked, setLiked] = useState(item.liked);
   const [likeCount, setLikeCount] = useState(item.likes);
 
-  const handleLike = () => {
-    setLiked(!liked);
-    setLikeCount((c) => (liked ? c - 1 : c + 1));
+  const handleLike = async () => {
+    const newLiked = !liked;
+    setLiked(newLiked);
+    setLikeCount((c) => (newLiked ? c + 1 : c - 1));
+    
+    if (item.id) {
+      try {
+        await fetch("/api/drinks/like", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: item.id, like: newLiked }),
+        });
+      } catch (e) {
+        console.error(e);
+      }
+    }
   };
 
   const renderContent = () => {
