@@ -4,10 +4,12 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Plus, X } from "lucide-react";
 import { drinkOptions } from "../lib/data";
+import Toast from "./Toast";
 import styles from "./FAB.module.css";
 
 export default function FAB() {
   const [open, setOpen] = useState(false);
+  const [toast, setToast] = useState("");
   const router = useRouter();
 
   const handleQuickLog = async (category: string) => {
@@ -25,6 +27,7 @@ export default function FAB() {
         })
       });
       if (res.ok) {
+        setToast(`Logged ${category}!`);
         router.refresh();
       } else {
         console.error("Failed to quick log");
@@ -35,7 +38,9 @@ export default function FAB() {
   };
 
   return (
-    <div className={styles.fabContainer}>
+    <>
+      {toast && <Toast message={toast} onClose={() => setToast("")} />}
+      <div className={styles.fabContainer}>
       {open && (
         <div className={styles.backdrop} onClick={() => setOpen(false)} />
       )}
@@ -66,5 +71,6 @@ export default function FAB() {
         {open ? <X size={26} /> : <Plus size={26} />}
       </button>
     </div>
+    </>
   );
 }
