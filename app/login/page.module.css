@@ -8,6 +8,7 @@
   overflow: hidden;
   background: var(--bg-primary);
   padding: var(--space-xl);
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><text y="24" font-size="24">🍺</text></svg>'), auto;
 }
 
 /* Background animated orbs */
@@ -108,6 +109,71 @@
   transform: scale(1.02);
   border-color: rgba(255, 138, 61, 0.3);
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 138, 61, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.authForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.inputGroup {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 16px;
+  color: var(--text-tertiary);
+}
+
+.inputGroup input {
+  width: 100%;
+  padding: 16px 16px 16px 44px;
+  background: var(--bg-glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  color: var(--text-primary);
+  font-size: 0.938rem;
+  outline: none;
+  transition: all var(--transition-fast);
+}
+
+.inputGroup input:focus {
+  border-color: var(--amber);
+  box-shadow: 0 0 0 3px var(--amber-soft);
+}
+
+.errorBanner {
+  background: var(--red-soft);
+  color: var(--red);
+  padding: 12px;
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: var(--space-md);
+  text-align: center;
+  border: 1px solid rgba(248, 113, 113, 0.3);
+}
+
+.authToggle {
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+
+.authToggle span {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.authToggle span:hover {
+  color: var(--amber);
+  text-decoration: underline;
 }
 
 .stepContent {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useSession } from "next-auth/react";
 import TopNav from "./components/TopNav";
 import BottomNav from "./components/BottomNav";
 import FAB from "./components/FAB";
@@ -17,8 +18,12 @@ import {
 import styles from "./page.module.css";
 
 export default function HomePage() {
+  const { data: session } = useSession();
   const unlockedBadges = badges.filter((b) => !b.locked).slice(0, 4);
   const [filter, setFilter] = useState("All");
+
+  const userName = session?.user?.name || "User";
+  const userInitial = userName.charAt(0).toUpperCase();
 
   const displayedFeed = feedItems.filter(item => {
     if (filter === "All") return true;
@@ -94,10 +99,10 @@ export default function HomePage() {
             <div className={styles.profileCard}>
               <div className={styles.profileTop}>
                 <div className={styles.profileAvatar}>
-                  {currentUser.name[0]}
+                  {userInitial}
                 </div>
                 <div>
-                  <h3 className={styles.profileName}>{currentUser.name}</h3>
+                  <h3 className={styles.profileName}>{userName}</h3>
                   <p className={styles.profileHandle}>@{currentUser.username}</p>
                 </div>
               </div>

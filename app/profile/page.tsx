@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+import { useSession } from "next-auth/react";
 import TopNav from "../components/TopNav";
 import BottomNav from "../components/BottomNav";
 import { currentUser, badges, recentSessions, analyticsData } from "../lib/data";
@@ -17,10 +19,17 @@ import {
   ChevronRight,
   Star,
   Crown,
+  Camera,
 } from "lucide-react";
 import styles from "./page.module.css";
 
 export default function ProfilePage() {
+  const { data: session } = useSession();
+  const [activeTab, setActiveTab] = useState<"stats" | "history">("stats");
+
+  const userName = session?.user?.name || "User";
+  const userInitial = userName.charAt(0).toUpperCase();
+
   const unlockedBadges = badges.filter((b) => !b.locked);
   const lockedBadges = badges.filter((b) => b.locked);
 
@@ -34,14 +43,14 @@ export default function ProfilePage() {
           <div className={styles.headerContent}>
             <div className={styles.avatarSection}>
               <div className={styles.avatar}>
-                {currentUser.name[0]}
+                {userInitial}
                 <div className={styles.levelBadge}>
                   <Crown size={10} />
                   {currentUser.level}
                 </div>
               </div>
               <div className={styles.nameSection}>
-                <h1 className={styles.name}>{currentUser.name}</h1>
+                <h1 className={styles.name}>{userName}</h1>
                 <p className={styles.username}>@{currentUser.username}</p>
                 <div className={styles.titlePill}>
                   <Zap size={12} />
