@@ -3,6 +3,7 @@
 import { useState } from "react";
 import TopNav from "../components/TopNav";
 import BottomNav from "../components/BottomNav";
+import { signOut } from "next-auth/react";
 import { 
   Bell, 
   Shield, 
@@ -144,7 +145,7 @@ export default function SettingsPage() {
           </div>
         </div>
 
-        <button className={styles.logoutBtn}>
+        <button className={styles.logoutBtn} onClick={() => signOut({ callbackUrl: "/login" })}>
           <LogOut size={18} /> Log Out
         </button>
 
