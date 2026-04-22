@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import TopNav from "./components/TopNav";
 import BottomNav from "./components/BottomNav";
 import FAB from "./components/FAB";
@@ -17,6 +18,14 @@ import styles from "./page.module.css";
 
 export default function HomePage() {
   const unlockedBadges = badges.filter((b) => !b.locked).slice(0, 4);
+  const [filter, setFilter] = useState("All");
+
+  const displayedFeed = feedItems.filter(item => {
+    if (filter === "All") return true;
+    if (filter === "Following") return item.liked; // mock following by checking if liked
+    if (filter === "Nearby") return item.venue !== undefined; // mock nearby
+    return true;
+  });
 
   return (
     <div className="app-shell">
@@ -44,21 +53,38 @@ export default function HomePage() {
                 <h2 className={styles.feedTitle}>What your squad is drinking</h2>
               </div>
               <div className={styles.feedFilters}>
-                <button className={`${styles.filterBtn} ${styles.filterActive}`}>
+                <button 
+                  className={`${styles.filterBtn} ${filter === "All" ? styles.filterActive : ""}`}
+                  onClick={() => setFilter("All")}
+                >
                   All
                 </button>
-                <button className={styles.filterBtn}>Following</button>
-                <button className={styles.filterBtn}>Nearby</button>
+                <button 
+                  className={`${styles.filterBtn} ${filter === "Following" ? styles.filterActive : ""}`}
+                  onClick={() => setFilter("Following")}
+                >
+                  Following
+                </button>
+                <button 
+                  className={`${styles.filterBtn} ${filter === "Nearby" ? styles.filterActive : ""}`}
+                  onClick={() => setFilter("Nearby")}
+                >
+                  Nearby
+                </button>
               </div>
             </div>
 
             {/* Feed items */}
             <div className={styles.feedList}>
-              {feedItems.map((item, i) => (
+              {displayedFeed.length > 0 ? displayedFeed.map((item, i) => (
                 <div key={item.id} style={{ animationDelay: `${i * 80}ms` }}>
                   <FeedCard item={item} />
                 </div>
-              ))}
+              )) : (
+                <div style={{ padding: "40px", textAlign: "center", color: "var(--text-tertiary)" }}>
+                  No activity found.
+                </div>
+              )}
             </div>
           </div>
 

@@ -26,6 +26,14 @@ export default function SessionsPage() {
 
   const maxDrinks = Math.max(...analyticsData.weeklyData.map((d) => d.drinks));
 
+  const getMultiplier = () => {
+    if (timeRange === "week") return 0.25;
+    if (timeRange === "year") return 12;
+    return 1;
+  };
+
+  const mult = getMultiplier();
+
   return (
     <div className="app-shell">
       <TopNav />
@@ -56,7 +64,7 @@ export default function SessionsPage() {
               <Wine size={20} color="var(--amber)" />
             </div>
             <div>
-              <span className={styles.statValue}>{analyticsData.drinksThisMonth}</span>
+              <span className={styles.statValue}>{Math.round(analyticsData.drinksThisMonth * mult)}</span>
               <span className={styles.statLabel}>Drinks Logged</span>
             </div>
             <span className={styles.statTrend}>
@@ -68,7 +76,7 @@ export default function SessionsPage() {
               <Calendar size={20} color="var(--teal)" />
             </div>
             <div>
-              <span className={styles.statValue}>{analyticsData.sessionsThisMonth}</span>
+              <span className={styles.statValue}>{Math.round(analyticsData.sessionsThisMonth * mult)}</span>
               <span className={styles.statLabel}>Sessions</span>
             </div>
             <span className={styles.statTrend}>
@@ -81,7 +89,7 @@ export default function SessionsPage() {
             </div>
             <div>
               <span className={styles.statValue}>
-                ₹{analyticsData.spendThisMonth.toLocaleString()}
+                ₹{Math.round(analyticsData.spendThisMonth * mult).toLocaleString()}
               </span>
               <span className={styles.statLabel}>Total Spend</span>
             </div>
@@ -94,7 +102,7 @@ export default function SessionsPage() {
               <Zap size={20} color="var(--purple)" />
             </div>
             <div>
-              <span className={styles.statValue}>{analyticsData.newDrinksTried}</span>
+              <span className={styles.statValue}>{Math.round(analyticsData.newDrinksTried * mult)}</span>
               <span className={styles.statLabel}>New Drinks Tried</span>
             </div>
             <span className={styles.statTrend}>

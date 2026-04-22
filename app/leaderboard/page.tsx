@@ -39,6 +39,21 @@ export default function LeaderboardPage() {
     return <Minus size={14} className={styles.changeSame} />;
   };
 
+  // Mocking different leaderboards by sorting/reversing data
+  const getDisplayedData = () => {
+    let data = [...leaderboardData];
+    if (boardType === "global") {
+      data = data.sort((a, b) => b.xp - a.xp).map((d, i) => ({ ...d, rank: i + 1, xp: d.xp * 5 }));
+    } else if (boardType === "local") {
+      data = data.filter(d => d.streak > 5).map((d, i) => ({ ...d, rank: i + 1 }));
+    }
+    return data;
+  };
+
+  const displayedData = getDisplayedData();
+  const top3 = displayedData.slice(0, 3);
+  const remaining = displayedData;
+
   return (
     <div className="app-shell">
       <TopNav />
@@ -72,16 +87,17 @@ export default function LeaderboardPage() {
         </div>
 
         {/* Top 3 Podium */}
+        {top3.length >= 3 && (
         <div className={styles.podium}>
           {/* 2nd place */}
           <div className={`${styles.podiumCard} ${styles.podiumSecond}`}>
             <div className={`${styles.podiumAvatar} ${styles.avatarSilver}`}>
-              {leaderboardData[1].name[0]}
+              {top3[1].name[0]}
             </div>
-            <h3 className={styles.podiumName}>{leaderboardData[1].name}</h3>
-            <p className={styles.podiumHandle}>@{leaderboardData[1].username}</p>
+            <h3 className={styles.podiumName}>{top3[1].name}</h3>
+            <p className={styles.podiumHandle}>@{top3[1].username}</p>
             <div className={styles.podiumXp}>
-              <Zap size={14} /> {leaderboardData[1].xp.toLocaleString()} XP
+              <Zap size={14} /> {top3[1].xp.toLocaleString()} XP
             </div>
             <div className={styles.podiumRank}>2</div>
           </div>
@@ -92,15 +108,15 @@ export default function LeaderboardPage() {
               <Crown size={28} className={styles.crownIcon} />
             </div>
             <div className={`${styles.podiumAvatar} ${styles.avatarGold}`}>
-              {leaderboardData[0].name[0]}
+              {top3[0].name[0]}
             </div>
-            <h3 className={styles.podiumName}>{leaderboardData[0].name}</h3>
-            <p className={styles.podiumHandle}>@{leaderboardData[0].username}</p>
+            <h3 className={styles.podiumName}>{top3[0].name}</h3>
+            <p className={styles.podiumHandle}>@{top3[0].username}</p>
             <div className={styles.podiumXp}>
-              <Zap size={14} /> {leaderboardData[0].xp.toLocaleString()} XP
+              <Zap size={14} /> {top3[0].xp.toLocaleString()} XP
             </div>
             <div className={styles.podiumStreak}>
-              <Flame size={14} /> {leaderboardData[0].streak}w streak
+              <Flame size={14} /> {top3[0].streak}w streak
             </div>
             <div className={styles.podiumRank}>1</div>
           </div>
@@ -108,22 +124,23 @@ export default function LeaderboardPage() {
           {/* 3rd place */}
           <div className={`${styles.podiumCard} ${styles.podiumThird}`}>
             <div className={`${styles.podiumAvatar} ${styles.avatarBronze}`}>
-              {leaderboardData[2].name[0]}
+              {top3[2].name[0]}
             </div>
-            <h3 className={styles.podiumName}>{leaderboardData[2].name}</h3>
-            <p className={styles.podiumHandle}>@{leaderboardData[2].username}</p>
+            <h3 className={styles.podiumName}>{top3[2].name}</h3>
+            <p className={styles.podiumHandle}>@{top3[2].username}</p>
             <div className={styles.podiumXp}>
-              <Zap size={14} /> {leaderboardData[2].xp.toLocaleString()} XP
+              <Zap size={14} /> {top3[2].xp.toLocaleString()} XP
             </div>
             <div className={styles.podiumRank}>3</div>
           </div>
         </div>
+        )}
 
         {/* Full list */}
         <div className={styles.listSection}>
           <h3 className={styles.listTitle}>Full Rankings</h3>
           <div className={styles.list}>
-            {leaderboardData.map((entry, i) => (
+            {remaining.map((entry, i) => (
               <div
                 key={entry.userId}
                 className={`${styles.listItem} ${entry.userId === "user_001" ? styles.listItemMe : ""}`}

@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import TopNav from "../components/TopNav";
 import BottomNav from "../components/BottomNav";
 import FAB from "../components/FAB";
@@ -18,6 +19,14 @@ import styles from "./page.module.css";
 const priceLabel = (level: number) => "₹".repeat(level);
 
 export default function VenuesPage() {
+  const [activeCat, setActiveCat] = useState("All");
+
+  const categories = ["All", "Rooftop Bar", "Craft Beer Bar", "Cocktail Lounge", "Pub & Grill", "Nightclub & Bar"];
+
+  const filteredVenues = activeCat === "All" 
+    ? nearbyVenues 
+    : nearbyVenues.filter(v => v.category === activeCat);
+
   return (
     <div className="app-shell">
       <TopNav />
@@ -48,12 +57,15 @@ export default function VenuesPage() {
 
         {/* Category pills */}
         <div className={styles.categories}>
-          <button className={`${styles.catPill} ${styles.catActive}`}>All</button>
-          <button className={styles.catPill}>Rooftop Bars</button>
-          <button className={styles.catPill}>Craft Beer</button>
-          <button className={styles.catPill}>Cocktail Lounges</button>
-          <button className={styles.catPill}>Pubs</button>
-          <button className={styles.catPill}>Nightclubs</button>
+          {categories.map((cat) => (
+            <button 
+              key={cat}
+              className={`${styles.catPill} ${activeCat === cat ? styles.catActive : ""}`}
+              onClick={() => setActiveCat(cat)}
+            >
+              {cat}
+            </button>
+          ))}
         </div>
 
         {/* Map placeholder */}
@@ -67,7 +79,7 @@ export default function VenuesPage() {
 
         {/* Venue List */}
         <div className={styles.venueList}>
-          {nearbyVenues.map((venue, i) => (
+          {filteredVenues.length > 0 ? filteredVenues.map((venue, i) => (
             <article
               key={venue.id}
               className={styles.venueCard}
@@ -108,7 +120,11 @@ export default function VenuesPage() {
                 <ChevronRight size={18} className={styles.chevron} />
               </div>
             </article>
-          ))}
+          )) : (
+            <div style={{ padding: "40px", textAlign: "center", color: "var(--text-tertiary)" }}>
+              No venues found for this category.
+            </div>
+          )}
         </div>
       </main>
       <FAB />
