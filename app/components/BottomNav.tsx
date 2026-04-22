@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Trophy, BarChart3, User } from "lucide-react";
+import { Home, Trophy, Users, User } from "lucide-react";
 import styles from "./BottomNav.module.css";
 
 const navItems = [
   { href: "/", icon: Home, label: "Feed" },
-  { href: "/sessions", icon: BarChart3, label: "Sessions" },
+  { href: "/squad", icon: Users, label: "Squad" },
   { href: "/leaderboard", icon: Trophy, label: "Board" },
   { href: "/profile", icon: User, label: "Profile" },
 ];
