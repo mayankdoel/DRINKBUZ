@@ -1,0 +1,44 @@
+"use client";
+
+import { useState } from "react";
+import { Plus, X } from "lucide-react";
+import { drinkOptions } from "../lib/data";
+import styles from "./FAB.module.css";
+
+export default function FAB() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className={styles.fabContainer}>
+      {open && (
+        <div className={styles.backdrop} onClick={() => setOpen(false)} />
+      )}
+
+      {open && (
+        <div className={styles.quickMenu}>
+          <p className={styles.quickTitle}>Quick Log</p>
+          <div className={styles.quickGrid}>
+            {drinkOptions.map((opt) => (
+              <button
+                key={opt.category}
+                className={styles.quickItem}
+                onClick={() => setOpen(false)}
+              >
+                <span className={styles.quickIcon}>{opt.icon}</span>
+                <span className={styles.quickLabel}>{opt.category}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <button
+        className={`${styles.fab} ${open ? styles.fabOpen : ""}`}
+        onClick={() => setOpen(!open)}
+        aria-label={open ? "Close quick log" : "Log a drink"}
+      >
+        {open ? <X size={26} /> : <Plus size={26} />}
+      </button>
+    </div>
+  );
+}
