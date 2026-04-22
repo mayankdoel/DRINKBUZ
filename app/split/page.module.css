@@ -1,0 +1,264 @@
+.main {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-lg) var(--space-3xl);
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+.scanBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--teal-soft);
+  color: var(--teal);
+  border: 1px solid rgba(71, 214, 194, 0.3);
+  border-radius: var(--radius-xl);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.scanBtn:hover {
+  background: rgba(71, 214, 194, 0.2);
+  transform: translateY(-2px);
+}
+
+/* Amount Card */
+.amountCard {
+  margin-top: var(--space-2xl);
+  padding: var(--space-2xl) var(--space-xl);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-2xl);
+  text-align: center;
+  animation: fadeInUp 400ms ease backwards;
+}
+
+.amountLabel {
+  font-size: 0.938rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.amountInputWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: var(--space-md);
+}
+
+.currencyIcon {
+  color: var(--text-tertiary);
+}
+
+.amountInput {
+  background: transparent;
+  border: none;
+  font-family: var(--font-display);
+  font-size: 4rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  width: 200px;
+  text-align: center;
+  outline: none;
+}
+
+.amountInput::placeholder {
+  color: var(--text-tertiary);
+  opacity: 0.5;
+}
+
+/* Action Bar */
+.actionBar {
+  display: flex;
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+  animation: fadeInUp 500ms ease backwards;
+}
+
+.actionBtn, .actionBtnOutline {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  border-radius: var(--radius-xl);
+  font-size: 0.938rem;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.actionBtn {
+  background: var(--bg-glass);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+}
+
+.actionBtn:hover {
+  background: var(--bg-glass-hover);
+  border-color: var(--border-hover);
+}
+
+.actionBtnOutline {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px dashed var(--border-hover);
+}
+
+.actionBtnOutline:hover {
+  color: var(--text-primary);
+  border-color: var(--text-tertiary);
+}
+
+/* Friends Section */
+.friendsSection {
+  margin-top: var(--space-2xl);
+  animation: fadeInUp 600ms ease backwards;
+}
+
+.friendsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+}
+
+.friendsHeader h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.addFriendBtn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.813rem;
+  color: var(--amber);
+  font-weight: 600;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.addFriendBtn:hover {
+  text-decoration: underline;
+}
+
+.friendsList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.friendCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-md) var(--space-lg);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  transition: all var(--transition-base);
+  animation: fadeIn 300ms ease backwards;
+}
+
+.friendInfo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.friendAvatar {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--teal-soft), rgba(71, 214, 194, 0.2));
+  color: var(--teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1rem;
+}
+
+.friendInfo strong {
+  font-size: 0.938rem;
+}
+
+.friendAmount {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-glass);
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+}
+
+.friendAmount span {
+  color: var(--text-tertiary);
+  font-weight: 600;
+}
+
+.friendAmount input {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 700;
+  width: 80px;
+  text-align: right;
+  outline: none;
+}
+
+/* Settle Btn */
+.settleBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 16px;
+  margin-top: var(--space-2xl);
+  background: linear-gradient(135deg, var(--amber) 0%, #ff6b1a 100%);
+  color: var(--text-inverse);
+  font-size: 1.125rem;
+  font-weight: 700;
+  border-radius: var(--radius-xl);
+  border: none;
+  box-shadow: 0 8px 24px rgba(255, 138, 61, 0.3);
+  transition: all var(--transition-base);
+}
+
+.settleBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(255, 138, 61, 0.4);
+}
+
+@media (max-width: 480px) {
+  .amountInput {
+    font-size: 3rem;
+    width: 150px;
+  }
+}
