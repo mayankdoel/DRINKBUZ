@@ -27,11 +27,37 @@ export default function LogDrinkPage() {
   const router = useRouter();
   const [category, setCategory] = useState("beer");
   const [name, setName] = useState("");
+  const [abv, setAbv] = useState("");
+  const [volume, setVolume] = useState("");
   const [rating, setRating] = useState(0);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleLog = (e: React.FormEvent) => {
+  const handleLog = async (e: React.FormEvent) => {
     e.preventDefault();
-    router.push("/");
+    setIsSubmitting(true);
+    try {
+      const res = await fetch("/api/drinks", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          category,
+          abv: parseFloat(abv) || 0,
+          volume: parseFloat(volume) || 0,
+          rating
+        })
+      });
+
+      if (res.ok) {
+        router.push("/");
+        router.refresh();
+      } else {
+        alert("Failed to log drink");
+      }
+    } catch (err) {
+      alert("Error logging drink");
+    }
+    setIsSubmitting(false);
   };
 
   return (
@@ -81,11 +107,24 @@ export default function LogDrinkPage() {
           <div className={styles.rowGrid}>
             <div className={styles.section}>
               <label className={styles.label}>ABV (%)</label>
-              <input type="number" step="0.1" placeholder="5.0" className={styles.input} />
+              <input 
+                type="number" 
+                step="0.1" 
+                placeholder="5.0" 
+                value={abv}
+                onChange={(e) => setAbv(e.target.value)}
+                className={styles.input} 
+              />
             </div>
             <div className={styles.section}>
               <label className={styles.label}>Volume (ml)</label>
-              <input type="number" placeholder="500" className={styles.input} />
+              <input 
+                type="number" 
+                placeholder="500" 
+                value={volume}
+                onChange={(e) => setVolume(e.target.value)}
+                className={styles.input} 
+              />
             </div>
           </div>
 
@@ -128,9 +167,9 @@ export default function LogDrinkPage() {
 
           {/* Submit */}
           <div className={styles.submitSection}>
-            <button type="submit" className={styles.submitBtn}>
+            <button type="submit" className={styles.submitBtn} disabled={isSubmitting}>
               <Check size={20} />
-              Log It!
+              {isSubmitting ? "Logging..." : "Log It!"}
             </button>
           </div>
         </form>
