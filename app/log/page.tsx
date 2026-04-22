@@ -30,6 +30,9 @@ export default function LogDrinkPage() {
   const [abv, setAbv] = useState("");
   const [volume, setVolume] = useState("");
   const [rating, setRating] = useState(0);
+  const [venue, setVenue] = useState("");
+  const [squad, setSquad] = useState("");
+  const [imageUrl, setImageUrl] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleLog = async (e: React.FormEvent) => {
@@ -44,7 +47,10 @@ export default function LogDrinkPage() {
           category,
           abv: parseFloat(abv) || 0,
           volume: parseFloat(volume) || 0,
-          rating
+          rating,
+          venue,
+          squad,
+          imageUrl
         })
       });
 
@@ -153,15 +159,36 @@ export default function LogDrinkPage() {
           <div className={styles.section}>
             <label className={styles.label}>Tag Details</label>
             <div className={styles.tagList}>
-              <button type="button" className={styles.tagBtn}>
-                <MapPin size={18} /> Add Venue
-              </button>
-              <button type="button" className={styles.tagBtn}>
-                <Users size={18} /> Tag Friends
-              </button>
-              <button type="button" className={styles.tagBtn}>
-                <ImageIcon size={18} /> Add Photo
-              </button>
+              <div className={styles.inputGroup}>
+                <MapPin size={18} className={styles.inputIcon} />
+                <input 
+                  type="text" 
+                  placeholder="Add Venue (e.g. Hop Haus)" 
+                  value={venue}
+                  onChange={(e) => setVenue(e.target.value)}
+                  className={styles.inputWithIcon}
+                />
+              </div>
+              <div className={styles.inputGroup}>
+                <Users size={18} className={styles.inputIcon} />
+                <input 
+                  type="text" 
+                  placeholder="Tag Squad (e.g. @alex, @sam)" 
+                  value={squad}
+                  onChange={(e) => setSquad(e.target.value)}
+                  className={styles.inputWithIcon}
+                />
+              </div>
+              <div className={styles.inputGroup}>
+                <ImageIcon size={18} className={styles.inputIcon} />
+                <input 
+                  type="text" 
+                  placeholder="Image URL" 
+                  value={imageUrl}
+                  onChange={(e) => setImageUrl(e.target.value)}
+                  className={styles.inputWithIcon}
+                />
+              </div>
             </div>
           </div>
 

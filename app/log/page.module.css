@@ -145,6 +145,35 @@
   gap: var(--space-md);
 }
 
+.inputGroup {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 16px;
+  color: var(--teal);
+}
+
+.inputWithIcon {
+  width: 100%;
+  padding: 16px 16px 16px 48px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  color: var(--text-primary);
+  font-size: 0.938rem;
+  transition: all var(--transition-fast);
+  outline: none;
+}
+
+.inputWithIcon:focus {
+  border-color: var(--amber);
+  box-shadow: 0 0 0 3px var(--amber-soft);
+}
+
 .tagBtn {
   display: flex;
   align-items: center;
