@@ -1,4 +1,6 @@
 # DrinkBuzz PWA
+> **100% vibe coded for fun** 🚀
+
 A production-ready social networking platform for logging drinks, tracking friends, sharing venues, and climbing the leaderboard.
 
 ## Features

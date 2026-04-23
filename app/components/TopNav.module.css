@@ -83,6 +83,20 @@
   gap: 6px;
 }
 
+.logoutBtn {
+  padding: 10px 14px;
+  border-radius: var(--radius-full);
+  background: var(--red-soft);
+  color: var(--red);
+  font-size: 0.813rem;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.logoutBtn:hover {
+  background: rgba(248, 113, 113, 0.18);
+}
+
 .iconBtn {
   position: relative;
   display: flex;
@@ -142,5 +156,9 @@
 
   .inner {
     padding: 0 var(--space-md);
+  }
+
+  .logoutBtn {
+    display: none;
   }
 }

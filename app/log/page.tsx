@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import TopNav from "../components/TopNav";
+import Toast from "../components/Toast";
 import { 
   Beer, 
   Wine, 
@@ -25,6 +26,7 @@ const CATEGORIES = [
 
 export default function LogDrinkPage() {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [category, setCategory] = useState("beer");
   const [name, setName] = useState("");
   const [abv, setAbv] = useState("");
@@ -33,41 +35,74 @@ export default function LogDrinkPage() {
   const [venue, setVenue] = useState("");
   const [squad, setSquad] = useState("");
   const [imageUrl, setImageUrl] = useState("");
+  const [review, setReview] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [toast, setToast] = useState("");
+
+  useEffect(() => {
+    const requestedCategory = searchParams.get("category");
+
+    if (!requestedCategory) {
+      return;
+    }
+
+    const normalizedCategory = requestedCategory.toLowerCase();
+    const validCategory = CATEGORIES.some((item) => item.id === normalizedCategory)
+      ? normalizedCategory
+      : null;
+
+    if (validCategory) {
+      setCategory(validCategory);
+    }
+  }, [searchParams]);
 
   const handleLog = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
+
+    const trimmedName = name.trim();
+    const trimmedVenue = venue.trim();
+    const trimmedSquad = squad.trim();
+    const trimmedImageUrl = imageUrl.trim();
+    const trimmedReview = review.trim();
+
     try {
       const res = await fetch("/api/drinks", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name,
+          name: trimmedName,
           category,
           abv: parseFloat(abv) || 0,
           volume: parseFloat(volume) || 0,
           rating,
-          venue,
-          squad,
-          imageUrl
+          venue: trimmedVenue,
+          squad: trimmedSquad,
+          imageUrl: trimmedImageUrl,
+          review: trimmedReview
         })
       });
 
       if (res.ok) {
+        setToast("Drink posted successfully.");
         router.push("/");
         router.refresh();
+      } else if (res.status === 401) {
+        setToast("Please sign in to post.");
+        router.push("/login");
       } else {
-        alert("Failed to log drink");
+        const data = await res.json().catch(() => null);
+        setToast(data?.message || "Failed to log drink");
       }
     } catch (err) {
-      alert("Error logging drink");
+      setToast("Error logging drink");
     }
     setIsSubmitting(false);
   };
 
   return (
     <div className="app-shell">
+      {toast && <Toast message={toast} onClose={() => setToast("")} />}
       <TopNav />
       <main className={styles.main}>
         <div className={styles.header}>
@@ -153,6 +188,19 @@ export default function LogDrinkPage() {
                 </button>
               ))}
             </div>
+          </div>
+
+          {/* Review */}
+          <div className={styles.section}>
+            <label className={styles.label}>Review & Notes</label>
+            <textarea 
+              placeholder="Tell us about the place and the drink..." 
+              value={review}
+              onChange={(e) => setReview(e.target.value)}
+              className={styles.input}
+              rows={3}
+              style={{ resize: "vertical", minHeight: "80px", padding: "12px", fontFamily: "inherit", width: "100%", boxSizing: "border-box" }}
+            />
           </div>
 
           {/* Tags */}

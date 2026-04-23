@@ -4,6 +4,7 @@ import { useState } from "react";
 import TopNav from "../components/TopNav";
 import BottomNav from "../components/BottomNav";
 import { signOut } from "next-auth/react";
+import { useRouter } from "next/navigation";
 import { 
   Bell, 
   Shield, 
@@ -19,9 +20,18 @@ import {
 import styles from "./page.module.css";
 
 export default function SettingsPage() {
+  const router = useRouter();
   const [notifications, setNotifications] = useState(true);
   const [hydration, setHydration] = useState(true);
   const [safeRide, setSafeRide] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+
+  async function handleLogout() {
+    setIsLoggingOut(true);
+    await signOut({ callbackUrl: "/login", redirect: false });
+    router.push("/login");
+    router.refresh();
+  }
   
   return (
     <div className="app-shell">
@@ -37,7 +47,7 @@ export default function SettingsPage() {
         <div className={styles.settingsGroup}>
           <h3 className={styles.groupTitle}>Profile & Account</h3>
           <div className={styles.card}>
-            <button className={styles.row}>
+            <button className={styles.row} onClick={() => alert("Personal Information coming soon!")}>
               <div className={styles.rowLeft}>
                 <div className={`${styles.iconBox} ${styles.iconBlue}`}>
                   <User size={18} />
@@ -46,7 +56,7 @@ export default function SettingsPage() {
               </div>
               <ChevronRight size={18} className={styles.chevron} />
             </button>
-            <button className={styles.row}>
+            <button className={styles.row} onClick={() => alert("Payment Methods coming soon!")}>
               <div className={styles.rowLeft}>
                 <div className={`${styles.iconBox} ${styles.iconPurple}`}>
                   <CreditCard size={18} />
@@ -80,7 +90,7 @@ export default function SettingsPage() {
                 <span className={styles.slider}></span>
               </label>
             </div>
-            <button className={styles.row}>
+            <button className={styles.row} onClick={() => alert("Dark Mode settings are locked")}>
               <div className={styles.rowLeft}>
                 <div className={`${styles.iconBox} ${styles.iconDark}`}>
                   <Moon size={18} />
@@ -121,7 +131,7 @@ export default function SettingsPage() {
                 </div>
                 <div>
                   <span>Auto Safe Ride</span>
-                  <p className={styles.subText}>Book cab if BAC > 0.08</p>
+                  <p className={styles.subText}>Book cab if BAC {" > "} 0.08</p>
                 </div>
               </div>
               <label className={styles.switch}>
@@ -133,7 +143,7 @@ export default function SettingsPage() {
                 <span className={styles.slider}></span>
               </label>
             </div>
-            <button className={styles.row}>
+            <button className={styles.row} onClick={() => alert("Emergency Contacts coming soon!")}>
               <div className={styles.rowLeft}>
                 <div className={`${styles.iconBox} ${styles.iconRed}`}>
                   <Shield size={18} />
@@ -145,8 +155,8 @@ export default function SettingsPage() {
           </div>
         </div>
 
-        <button className={styles.logoutBtn} onClick={() => signOut({ callbackUrl: "/login" })}>
-          <LogOut size={18} /> Log Out
+        <button className={styles.logoutBtn} onClick={handleLogout} disabled={isLoggingOut}>
+          <LogOut size={18} /> {isLoggingOut ? "Logging Out..." : "Log Out"}
         </button>
 
         <p className={styles.version}>DrinkBuzz App v0.1.0 • Build 2026</p>

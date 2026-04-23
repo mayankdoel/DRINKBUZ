@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import TopNav from "../components/TopNav";
 import BottomNav from "../components/BottomNav";
 import FAB from "../components/FAB";
@@ -16,22 +16,61 @@ import {
 } from "lucide-react";
 import styles from "./page.module.css";
 
-const priceLabel = (level: number) => "₹".repeat(level);
+const priceLabel = (level: number) => "â‚¹".repeat(level);
+
+type VenueCardData = {
+  id: string;
+  name: string;
+  address: string;
+  rating: number;
+  reviewCount: number;
+  category: string;
+  priceLevel: number;
+  distance?: string;
+  happyHour?: string;
+};
 
 export default function VenuesPage() {
   const [activeCat, setActiveCat] = useState("All");
+  const [venues, setVenues] = useState<VenueCardData[]>(nearbyVenues);
 
   const categories = ["All", "Rooftop Bar", "Craft Beer Bar", "Cocktail Lounge", "Pub & Grill", "Nightclub & Bar"];
 
-  const filteredVenues = activeCat === "All" 
-    ? nearbyVenues 
-    : nearbyVenues.filter(v => v.category === activeCat);
+  useEffect(() => {
+    fetch("/api/venues")
+      .then((res) => res.json())
+      .then((data) => {
+        if (!Array.isArray(data) || data.length === 0) {
+          return;
+        }
+
+        const mappedVenues = data.map((venue, index) => ({
+          id: `db-venue-${index}`,
+          name: venue.name || "Unnamed Venue",
+          address: venue.address || "Address not added yet",
+          rating: typeof venue.rating === "number" ? venue.rating : 0,
+          reviewCount: typeof venue.reviewCount === "number" ? venue.reviewCount : 0,
+          category: venue.category || "Popular Spot",
+          priceLevel: typeof venue.priceLevel === "number" ? venue.priceLevel : 2,
+          distance: venue.distance || "1.2 km",
+          happyHour: venue.happyHour || undefined,
+        }));
+
+        setVenues(mappedVenues);
+      })
+      .catch((error) => {
+        console.error("Failed to fetch venues", error);
+      });
+  }, []);
+
+  const filteredVenues = activeCat === "All"
+    ? venues
+    : venues.filter((v) => v.category === activeCat);
 
   return (
     <div className="app-shell">
       <TopNav />
       <main className={styles.main}>
-        {/* Header */}
         <div className={styles.header}>
           <div>
             <span className="label">Discover</span>
@@ -39,7 +78,6 @@ export default function VenuesPage() {
           </div>
         </div>
 
-        {/* Search */}
         <div className={styles.searchRow}>
           <div className={styles.searchInput}>
             <Search size={18} className={styles.searchIcon} />
@@ -55,10 +93,9 @@ export default function VenuesPage() {
           </button>
         </div>
 
-        {/* Category pills */}
         <div className={styles.categories}>
           {categories.map((cat) => (
-            <button 
+            <button
               key={cat}
               className={`${styles.catPill} ${activeCat === cat ? styles.catActive : ""}`}
               onClick={() => setActiveCat(cat)}
@@ -68,7 +105,6 @@ export default function VenuesPage() {
           ))}
         </div>
 
-        {/* Map placeholder */}
         <div className={styles.mapCard}>
           <div className={styles.mapPlaceholder}>
             <Navigation size={32} className={styles.mapNavIcon} />
@@ -77,7 +113,6 @@ export default function VenuesPage() {
           </div>
         </div>
 
-        {/* Venue List */}
         <div className={styles.venueList}>
           {filteredVenues.length > 0 ? filteredVenues.map((venue, i) => (
             <article

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useSession } from "next-auth/react";
+import { useRouter } from "next/navigation";
 import TopNav from "../components/TopNav";
 import BottomNav from "../components/BottomNav";
 import { currentUser, badges, recentSessions, analyticsData } from "../lib/data";
@@ -25,6 +26,7 @@ import styles from "./page.module.css";
 
 export default function ProfilePage() {
   const { data: session } = useSession();
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState<"stats" | "history">("stats");
   const [stats, setStats] = useState({ totalDrinks: 0, totalSessions: 0, totalVenues: 0 });
 
@@ -71,13 +73,20 @@ export default function ProfilePage() {
               </div>
             </div>
             <div className={styles.headerActions}>
-              <button className="btn-secondary">
+              <button className="btn-secondary" onClick={() => router.push('/settings')}>
                 <Edit3 size={16} /> Edit Profile
               </button>
-              <button className="btn-ghost">
+              <button className="btn-ghost" onClick={() => {
+                if (navigator.share) {
+                  navigator.share({
+                    title: 'Drinkbuzz Profile',
+                    url: window.location.href,
+                  }).catch(console.error);
+                }
+              }}>
                 <Share2 size={16} /> Share
               </button>
-              <button className="btn-icon">
+              <button className="btn-icon" onClick={() => router.push('/settings')}>
                 <Settings size={18} />
               </button>
             </div>
@@ -265,16 +274,16 @@ export default function ProfilePage() {
             <div className={styles.infoCard}>
               <h4>Quick Links</h4>
               <div className={styles.quickLinks}>
-                <button className={styles.quickLink}>
+                <button className={styles.quickLink} onClick={() => router.push('/settings')}>
                   Settings <ChevronRight size={14} />
                 </button>
-                <button className={styles.quickLink}>
+                <button className={styles.quickLink} onClick={() => router.push('/settings')}>
                   Privacy <ChevronRight size={14} />
                 </button>
-                <button className={styles.quickLink}>
+                <button className={styles.quickLink} onClick={() => router.push('/settings')}>
                   Export Data <ChevronRight size={14} />
                 </button>
-                <button className={styles.quickLink}>
+                <button className={styles.quickLink} onClick={() => router.push('/settings')}>
                   Help & Support <ChevronRight size={14} />
                 </button>
               </div>

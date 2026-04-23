@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { signOut, useSession } from "next-auth/react";
 import {
   Home,
   Trophy,
@@ -18,6 +19,7 @@ import styles from "./TopNav.module.css";
 
 export default function TopNav() {
   const pathname = usePathname();
+  const { data: session, status } = useSession();
 
   return (
     <header className={styles.header}>
@@ -69,6 +71,15 @@ export default function TopNav() {
           <Link href="/profile" className={styles.profileBtn}>
             <User size={20} />
           </Link>
+          {status === "authenticated" && (
+            <button
+              type="button"
+              className={styles.logoutBtn}
+              onClick={() => signOut({ callbackUrl: "/login" })}
+            >
+              Logout
+            </button>
+          )}
         </div>
       </div>
     </header>

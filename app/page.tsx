@@ -8,6 +8,7 @@ import FAB from "./components/FAB";
 import LiveSession from "./components/LiveSession";
 import FeedCard from "./components/FeedCard";
 import { feedItems, currentUser, badges } from "./lib/data";
+import type { FeedItem } from "./lib/types";
 import {
   TrendingUp,
   Flame,
@@ -16,6 +17,33 @@ import {
   Star,
 } from "lucide-react";
 import styles from "./page.module.css";
+
+function formatRelativeTime(value?: string) {
+  if (!value) {
+    return "Just now";
+  }
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return "Just now";
+  }
+
+  const diffMs = Date.now() - date.getTime();
+  const diffMinutes = Math.max(1, Math.floor(diffMs / 60000));
+
+  if (diffMinutes < 60) {
+    return `${diffMinutes}m ago`;
+  }
+
+  const diffHours = Math.floor(diffMinutes / 60);
+  if (diffHours < 24) {
+    return `${diffHours}h ago`;
+  }
+
+  const diffDays = Math.floor(diffHours / 24);
+  return `${diffDays}d ago`;
+}
 
 export default function HomePage() {
   const { data: session } = useSession();
@@ -45,22 +73,35 @@ export default function HomePage() {
   const userName = session?.user?.name || "User";
   const userInitial = userName.charAt(0).toUpperCase();
 
-  const combinedFeed = [
-    ...dbDrinks.map(d => ({
-      id: d._id,
-      type: "drink_log",
-      name: d.user.name,
-      username: d.user.username,
+  const combinedFeed: FeedItem[] = [
+    ...[...dbDrinks]
+      .sort((a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime())
+      .map((d) => ({
+      id: String(d._id),
+      userId: d.userId || String(d._id),
+      type: "drink_log" as const,
+      name: d.user?.name || "Guest User",
+      username: d.user?.username || "guestuser",
       drink: d.name,
       drinkCategory: d.category,
-      venue: d.venue || "Some venue",
-      squad: d.squad || null,
-      imageUrl: d.imageUrl || null,
-      timestamp: "Just now",
-      likes: d.likes,
-      comments: 0,
+      venue: d.venue || undefined,
+      squad: d.squad || undefined,
+      imageUrl: d.imageUrl || undefined,
+      review: d.review || undefined,
+      timestamp: formatRelativeTime(d.createdAt),
+      likes: typeof d.likes === "number" ? d.likes : 0,
+      comments: Array.isArray(d.comments) ? d.comments.length : 0,
+      commentList: Array.isArray(d.comments)
+        ? d.comments.map((comment: any) => ({
+            id: String(comment._id),
+            name: comment.user?.name || "Guest User",
+            username: comment.user?.username || "user",
+            text: comment.text,
+            createdAt: comment.createdAt,
+          }))
+        : undefined,
       liked: false,
-      rating: d.rating || 0
+      rating: typeof d.rating === "number" ? d.rating : undefined,
     })),
     ...feedItems
   ];

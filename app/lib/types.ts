@@ -115,8 +115,18 @@ export interface FeedItem {
   mood?: MoodTag;
   rating?: number;
   photo?: string;
+  imageUrl?: string;
+  squad?: string;
+  review?: string;
   likes: number;
   comments: number;
+  commentList?: {
+    id: string;
+    name: string;
+    username: string;
+    text: string;
+    createdAt: string;
+  }[];
   liked: boolean;
   timestamp: string;
 }
